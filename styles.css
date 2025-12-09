@@ -1,0 +1,852 @@
+/* layout  */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "poppins", sans-serif;
+  color: #ffffff;
+  line-height: 1.6;
+  /* gradient background for the site - googled this bc I orginally had an image and it looked dumb so I did this*/
+  background:
+    radial-gradient(1000px 600px at 15% -10%, #554b83 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 0%, #b72dee 0%, transparent 60%),
+    linear-gradient(180deg, #1818da, #7007ad);
+  background-attachment: fixed;
+  /* background-image:image(./background.jpeg);) got rid of img bc it was choppy then made a natrual gradient */
+}
+
+/* sticky nav bar (week2hw) */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  /* messed around for this also if u keep pressing tab it does stuff */
+}
+
+/* button style for nav + links */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 40px;
+  margin-top: 10px;
+  margin-right: 10px;
+  text-align: center;
+  align-items: center;
+  align-content: center;
+  min-width: 160px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #171717;
+  /*  gradient color for buttons */
+  background:
+    radial-gradient(120% 220% at 0% 0%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.88) 40%, rgba(255, 255, 255, 0.84) 100%),
+    linear-gradient(90deg, #ffe49a, #ffd36a);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 8px 22px rgba(255, 206, 120, 0.25),
+    0 2px 0 rgba(255, 255, 255, 0.6) inset;
+  transition: transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+/* this is the gradient for the button hover -- just kept pressing tab and it just fills it out */
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px rgba(255, 206, 120, 0.32),
+    0 2px 0 rgba(255, 255, 255, 0.65) inset,
+    0 0 0 6px rgba(255, 211, 106, 0.25);
+}
+
+.button:focus-visible {
+  outline: 3px solid #ffd36a;
+  /* keyboard focus */
+  outline-offset: 2px;
+}
+
+/* layout boxes for sections */
+.box {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+/* main section/card bg with blur + border */
+.card,
+.section {
+  width: 94vw;
+  max-width: 920px;
+  margin: 22px auto;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  border-radius: 18px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* this is the glow thing behind cards */
+.glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 35% at 16% 8%, rgba(255, 228, 154, 0.24), transparent 60%),
+    radial-gradient(35% 30% at 84% 6%, rgba(174, 186, 255, 0.22), transparent 60%),
+    radial-gradient(55% 40% at 50% 110%, rgba(255, 191, 63, 0.18), transparent 70%);
+  filter: blur(42px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* headings */
+h1 {
+  font-family: "playfair display", serif;
+  font-weight: 700;
+  font-size: 38px;
+  text-align: center;
+  letter-spacing: 0.6px;
+  background: linear-gradient(90deg, #ffe49a, #ffd36a, #ffbf3f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.section-title {
+  font-family: "playfair display", serif;
+  font-weight: 700;
+  text-align: center;
+}
+
+.subtitle,
+.note,
+.caption {
+  color: #ffffff;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* pyramid layout for ranking */
+.pyramid {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+/* each row in the pyramid grid */
+.pyramid-row {
+  display: grid;
+  gap: 12px;
+  justify-content: center;
+  align-items: start;
+  justify-items: center;
+}
+
+.row-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+
+.row-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.row-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.row-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.row-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+/* images for the pyramid */
+.pyramid img {
+  width: 100%;
+  max-width: 160px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+/* hover animation on images (week3hw) */
+.pyramid img:hover {
+  transform: rotate(2deg) scale(1.03);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+
+
+/* table for judges scores (th is table head / td table data) */
+.scores {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.scores th,
+.scores td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.scores th {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* gallery grid for youtube */
+.gallery {
+  max-width: 1000px;
+  margin: 12px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  justify-items: center;
+}
+
+.gallery a {
+  width: 100%;
+  max-width: 320px;
+  display: block;
+  text-decoration: none;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* for the about the dancrs page */
+.pair img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* bounce hover for imgs (week 3 hw) */
+.gallery a:hover img {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* keeps buttons in the center */
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* centers imgs in cards/sections */
+.section img,
+.card img {
+  display: block;
+  margin: 20px auto;
+}
+
+
+
+
+/* week four image hover link to show layers - 
+we learned how to do hover in class, but the hover links 
+I taught myself because I don't know Java, but I wanted this eefcet on my images 
+- hope that is okay!*/
+
+/* pyramid hover setup */
+.pair {
+  position: relative;
+  display: inline-block;
+}
+
+
+/* links to videos styles */
+.hover-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+}
+
+/* this makes it so when u hover over the img it shows the links -- asked google */
+.pair:hover .hover-links {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Week 6 DEMO
+#mobile-content{
+    display: none;
+}
+
+MOBILE STYLING
+@media(max-width: 768px){
+h1{
+    font-size: 20px;
+}
+#mobile-content{
+    display: flex;
+}
+#desktop-content{
+    display: none;
+
+}
+} */
+
+
+/* week 6 homework - wicked - mobible/desktop */
+
+
+/* mobile = glinda */
+body.wicked {
+  --bg: #ffe7f3;
+  --bg-2: #ffa9d0;
+  --text: #000000;
+  --accent: #f7a8d8;
+  --accent-2: #ffd6ec;
+  --card: #ffffffcc;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  --radius: 18px;
+
+  background:
+    radial-gradient(60% 40% at 50% 0%, var(--bg-2), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+body.wicked h1 {
+  color: #000000 !important;
+}
+
+@media (min-width: 768px) {
+  body.wicked h1 {
+    color: #ffffff !important;
+  }
+}
+
+/* desktop = elphaba */
+@media (min-width:768px) {
+  body.wicked {
+    --bg: #031b10;
+    --bg-2: #072828;
+    --text: #ffffff;
+    --accent: #16a34a;
+    --accent-2: #ffffff;
+    --card: #0c291ac7;
+    --shadow: 0 14px 40px rgba(0, 0, 0, .35);
+    --radius: 14px;
+
+    background:
+      radial-gradient(60% 40% at 50% 0%, var(--bg-2), transparent 60%),
+      linear-gradient(180deg, var(--bg), var(--bg-2));
+    background-attachment: fixed;
+  }
+}
+
+.wicked-header-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, .05);
+}
+
+.wicked-nav-mobile {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wicked-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  background: var(--accent-2);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, filter .2s ease;
+}
+
+@media (max-width:767.98px) {
+  body.wicked .site-header {
+    display: none;
+  }
+
+  body.wicked .box {
+    margin-top: 6px;
+  }
+}
+
+@media (min-width:768px) {
+  .wicked-header-mobile {
+    display: none;
+  }
+}
+
+body.wicked table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+body.wicked th,
+body.wicked td {
+  padding: 10px 6px;
+  word-wrap: break-word;
+  text-align: left;
+}
+
+body.wicked .section {
+  overflow-x: auto;
+}
+
+@media (max-width: 767.98px) {
+
+  body.wicked,
+  body.wicked * {
+    color: #000000 !important;
+    fill: #000000 !important;
+    font-size: 16px;
+  }
+
+  .wicked-btn {
+    background: var(--accent-2);
+    color: #000000 !important;
+    font-size: 16px;
+  }
+
+  body.wicked table {
+    display: flex;
+    flex-wrap: wrap;
+    border-collapse: separate;
+    table-layout: auto;
+  }
+
+  body.wicked thead {
+    display: none;
+  }
+
+  body.wicked tr {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    box-sizing: border-box;
+    padding: 10px;
+  }
+
+  body.wicked td {
+    text-align: center;
+    font-size: 16px;
+  }
+}
+
+
+/* Week 7 animation – Halloween Night */
+
+
+.animation {
+  font-size: 32px;
+  font-family: "Playfair Display", serif;
+  text-align: center;
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0% { color: black; text-shadow: 0 0 0px rgba(255,102,0,0); transform: scale(1); }
+  25% { color: rgb(255,102,0); text-shadow: 0 0 10px rgba(255,102,0,0.6); transform: scale(1.03); }
+  50% { color: black; text-shadow: 0 0 0px rgba(255,102,0,0); transform: scale(1); }
+  75% { color: rgb(255,102,0); text-shadow: 0 0 15px rgba(255,102,0,0.8); transform: scale(1.05); }
+  100% { color: black; text-shadow: 0 0 0px rgba(255,102,0,0); transform: scale(1); }
+}
+
+@keyframes color-change {
+  0% { color: black; }
+  50% { color: rgb(255,102,0); }
+  100% { color: black; }
+}
+
+.animation:hover {
+  animation-name: color-change;
+  animation-duration: 3s;
+  animation-iteration-count: infinite;
+}
+
+.float-spooky {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.gallery-animate {
+  animation: border-glow 5s ease-in-out infinite;
+}
+
+@keyframes border-glow {
+  0% { box-shadow: 0 0 0px rgba(255,255,255,0.2); }
+  50% { box-shadow: 0 0 20px rgba(255,255,255,0.7); }
+  100% { box-shadow: 0 0 0px rgba(255,255,255,0.2); }
+}
+
+
+/* :root{
+    --main-font-family: Arial, sans-serif;
+}
+
+body{
+    font-family: var(--main-font-family);
+}
+
+h1{
+    font-family: var(--main-font-family);
+} */
+
+/* .pink{
+    color: rgb(251, 156, 227);
+} */
+
+
+
+
+
+/* --- burger nav --- */
+#burger {
+  display: none;
+}
+
+#burger span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: currentColor;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  #burger {
+    display: block;
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 999;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 70%;
+    background-color: #031b10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.5s ease;
+    z-index: 998;
+    margin-top: 10px;
+  }
+
+  nav.open {
+    right: 0;
+    margin-top: 5px;
+  }
+
+  nav.open+#burger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  nav.open+#burger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  nav.open+#burger span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+}
+
+/* week 8 toggle */
+
+/* centers button */
+#rock-toggle {
+  display: block;
+  margin: 0.75rem auto;
+}
+
+body.toggle {
+  background: radial-gradient(circle at 50% 0%, #000000, #17042c 55%, #1a1022 100%);
+  color: #f8f8ff;
+}
+
+.box.toggle {
+  background: radial-gradient(circle at 50% 0%, #000000, #17042c 55%, #1a1022 100%);
+  color: #f8f8ff;
+  padding-bottom: 1px;
+}
+
+/* outline box */
+.box.toggle .card,
+body.toggle .card {
+  outline: 3px solid #ff00ea;
+  border-radius: 12px;
+}
+
+
+
+/* week 9 */
+
+#week9-faceoff .section-title {
+  margin-bottom: 4px;
+}
+
+.poster-controls {
+  max-width: 720px;
+  margin: 0 auto 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.poster-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.poster-controls select,
+.poster-controls input[type="text"],
+.poster-controls input[type="color"] {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+.color-input {
+  padding: 0;
+  height: 40px;
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.poster-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.faceoff-container {
+  max-width: 720px;
+  margin: 12px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.faceoff-side {
+  flex: 1 1 240px;
+  text-align: center;
+}
+
+.faceoff-side img {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* print for week 9 */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .site-header,
+  .site-nav,
+  .gallery,
+  .pyramid,
+  .scores,
+  .actions,
+  .note,
+  .subtitle,
+  .card,
+  .poster-controls,
+  .poster-buttons {
+    display: none !important;
+  }
+
+  .box {
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* week 10 stuff */
+
+#week10-finale .panel {
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  gap: 18px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 14px;
+}
+
+#week10-finale .panel.hide {
+  display: none;
+}
+
+#week10-finale .panel img {
+  width: 200px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+#week10-finale .era-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  max-width: 200px;
+}
+
+#week10-finale .era-options label {
+  font-size: 14px;
+}
+
+#week10-finale .panel .button {
+  margin-top: 8px;
+}
+
+.couple-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 14px;
+  margin: 12px 0 18px;
+}
+
+.couple-card {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  padding: 8px 8px 10px;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease, background 0.2s ease;
+}
+
+.couple-card img {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 10px;
+  display: block;
+}
+
+.couple-card span {
+  font-size: 13px;
+  text-align: center;
+}
+
+.couple-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.couple-card.active {
+  border-color: #ffd36a;
+  box-shadow: 0 0 0 2px rgba(255, 211, 106, 0.6);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.score-paddles {
+  margin-top: 8px;
+  max-width: 400px;
+}
+
+/* print just the finale result panel on week 10 */
+
+@media print {
+  #week10-finale .panel {
+    display: none !important;
+  }
+
+  #week10-finale #finale-result {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+}
