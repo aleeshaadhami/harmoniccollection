@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 10 — Finale Night</title>
+
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body>
+  <section class="section" id="week10-finale">
+    <h2 class="section-title">FINALE GAME</h2>
+    <p class="caption">
+      Play producer for the finale. Pick your couple, choose a strategy,
+      set the judges' mood, and see how the night ends.
+    </p>
+
+   
+    <div class="panel" id="finale-step1">
+      <p class="caption">Step 1 · Click a couple to root for.</p>
+
+      <div class="couple-grid">
+        <button type="button" class="couple-card" data-couple="alix"
+          data-img="./assets-pairs-week10/Alix-Earle-and-Valentin-Chmerkovskiy-Dancing-with-the-Stars.webp"
+          data-label="Alix Earle & Val Chmerkovskiy">
+          <img src="./assets-pairs-week10/Alix-Earle-and-Valentin-Chmerkovskiy-Dancing-with-the-Stars.webp"
+            alt="Alix Earle and Val Chmerkovskiy" />
+          <span>Alix &amp; Val</span>
+        </button>
+
+        <button type="button" class="couple-card" data-couple="robert"
+          data-img="./assets-pairs-week10/Robert-Irwin-and-Witney-Carson-Dancing-with-the-Stars.webp"
+          data-label="Robert Irwin & Witney Carson">
+          <img src="./assets-pairs-week10/Robert-Irwin-and-Witney-Carson-Dancing-with-the-Stars.webp"
+            alt="Robert Irwin and Witney Carson" />
+          <span>Robert &amp; Witney</span>
+        </button>
+
+        <button type="button" class="couple-card" data-couple="whitney"
+          data-img="./assets-pairs-week10/Whitney-Leavitt-and-Mark-Ballas-Dancing-with-the-Stars.webp"
+          data-label="Whitney Leavitt & Mark Ballas">
+          <img src="./assets-pairs-week10/Whitney-Leavitt-and-Mark-Ballas-Dancing-with-the-Stars.webp"
+            alt="Whitney Leavitt and Mark Ballas" />
+          <span>Whitney &amp; Mark</span>
+        </button>
+
+        <button type="button" class="couple-card" data-couple="dylan"
+          data-img="./assets-pairs-week10/Daniella-Karagach-and-Dylan-Efron-Dancing-with-the-Stars.webp"
+          data-label="Dylan Efron & Daniella Karagach">
+          <img src="./assets-pairs-week10/Daniella-Karagach-and-Dylan-Efron-Dancing-with-the-Stars.webp"
+            alt="Dylan Efron and Daniella Karagach" />
+          <span>Dylan &amp; Daniella</span>
+        </button>
+
+        <button type="button" class="couple-card" data-couple="elaine"
+          data-img="./assets-pairs-week10/Elaine-Hendrix-and-Alan-Bersten-Dancing-with-the-Stars.webp"
+          data-label="Elaine Hendrix & Alan Bersten">
+          <img src="./assets-pairs-week10/Elaine-Hendrix-and-Alan-Bersten-Dancing-with-the-Stars.webp"
+            alt="Elaine Hendrix and Alan Bersten" />
+          <span>Elaine &amp; Alan</span>
+        </button>
+
+        <button type="button" class="couple-card" data-couple="jordan"
+          data-img="./assets-pairs-week10/Jordan-Childs-and-Ezra-Sosa-Dancing-with-the-Stars.webp"
+          data-label="Jordan Chiles & Ezra Sosa">
+          <img src="./assets-pairs-week10/Jordan-Childs-and-Ezra-Sosa-Dancing-with-the-Stars.webp"
+            alt="Jordan Chiles and Ezra Sosa" />
+          <span>Jordan &amp; Ezra</span>
+        </button>
+      </div>
+
+      <button type="button" id="finale-next-1" class="button">
+        Next · Pick a Strategy
+      </button>
+    </div>
+
+    
+    <div class="panel hide" id="finale-step2">
+      <p class="caption">Step 2 · How risky is your finale routine?</p>
+
+      <div class="era-options">
+        <label>
+          <input type="radio" name="strategy" value="safe" checked />
+          Safe ballroom, clean technique
+        </label>
+        <label>
+          <input type="radio" name="strategy" value="balanced" />
+          Balanced mix of tricks and storytelling
+        </label>
+        <label>
+          <input type="radio" name="strategy" value="chaotic" />
+          Full send — lifts, flips, and chaos
+        </label>
+      </div>
+
+      <button type="button" id="finale-back-1" class="button">Back</button>
+      <button type="button" id="finale-next-2" class="button">
+        Next · Judge the Judges
+      </button>
+    </div>
+
+   
+    <div class="panel hide" id="finale-step3">
+      <p class="caption">Step 3 · What kind of mood are the judges in tonight?</p>
+
+      <div class="era-options">
+        <label>
+          <input type="radio" name="mood" value="strict" checked />
+          Strict and stingy with 10s
+        </label>
+        <label>
+          <input type="radio" name="mood" value="sentimental" />
+          Sentimental, long speeches, lots of tears
+        </label>
+        <label>
+          <input type="radio" name="mood" value="chaos" />
+          Chaos mode, shock scores and upsets
+        </label>
+      </div>
+
+      <button type="button" id="finale-back-2" class="button">Back</button>
+      <button type="button" id="finale-next-3" class="button">
+        See Your Finale
+      </button>
+    </div>
+
+    
+    <div class="panel hide" id="finale-result">
+      <p class="caption">Your finale story:</p>
+
+      <div class="faceoff-container">
+      
+        <div class="faceoff-side">
+          <img id="finale-result-img"
+            src="./assets-pairs-week10/Alix-Earle-and-Valentin-Chmerkovskiy-Dancing-with-the-Stars.webp"
+            alt="Finale couple" />
+          <p class="caption" id="finale-result-name">
+            Alix Earle &amp; Val Chmerkovskiy
+          </p>
+        </div>
+
+        
+        <div class="faceoff-side score-side">
+          <img id="finale-score-img" src="./assets-week10/paddles-30.webp" alt="Judges' score paddles" />
+          <p class="caption" id="finale-score-text">Score: 30</p>
+        </div>
+      </div>
+
+      <p id="finale-result-text" class="caption"></p>
+
+      <div class="actions">
+        <button type="button" id="finale-restart" class="button">
+          Play Again
+        </button>
+        <button type="button" id="download" class="button">
+          Print This Screen
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="../main.js"></script>
+</body>
+
+</html>

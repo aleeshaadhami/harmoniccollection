@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Week Ten — Prince Night (Semi-Finals)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="site-nav">
+            <a href="../index.html" class="button">← Home</a>
+            <a href="../project1-hyperlink-poem/aboutthepros.html" class="button">About the Dancers</a>
+            <a href="https://www.youtube.com/results?search_query=dancing+with+the+stars+season+34+prince+night"
+               class="button" target="_blank" rel="noopener">Watch Prince Night Clips</a>
+        </nav>
+    </header>
+
+    <main class="box">
+
+        <!-- Intro card -->
+        <section class="card">
+            <h1>Week Ten — Prince Night (Semi-Finals)</h1>
+            <p class="subtitle">
+                Prince Night marked the Season 34 semi-finals. Each couple performed two routines to Prince songs:
+                one new style and one repeat style to show improvement.
+            </p>
+            <p class="note">Theme summary, interactive face-off, my pyramid, and official judges' scores.</p>
+        </section>
+
+        <!-- Week 10 interactive (keeps same IDs so existing main.js still works) -->
+        <section class="section" id="week9-faceoff">
+            <h2 class="section-title" id="title">Prince Night Face-Off</h2>
+            <p class="caption">
+                Choose any two semi-final couples, type a Prince Night headline, pick a color, and then print your
+                face-off poster.
+            </p>
+
+            <div class="poster-controls">
+                <label>
+                    Left couple
+                    <select id="dropdown-left">
+                        <option
+                            value="./assets-pairs-week9/Elaine-Hendrix-and-Alan-Bersten-Dancing-with-the-Stars.webp">
+                            Elaine Hendrix &amp; Alan Bersten
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Alix-Earle-and-Valentin-Chmerkovskiy-Dancing-with-the-Stars.webp">
+                            Alix Earle &amp; Val Chmerkovskiy
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Whitney-Leavitt-and-Mark-Ballas-Dancing-with-the-Stars.webp">
+                            Whitney Leavitt &amp; Mark Ballas
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Daniella-Karagach-and-Dylan-Efron-Dancing-with-the-Stars.webp">
+                            Dylan Efron &amp; Daniella Karagach
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Jordan-Childs-and-Ezra-Sosa-Dancing-with-the-Stars.webp">
+                            Jordan Chiles &amp; Ezra Sosa
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Robert-Irwin-and-Witney-Carson-Dancing-with-the-Stars.webp">
+                            Robert Irwin &amp; Witney Carson
+                        </option>
+                    </select>
+                </label>
+
+                <label>
+                    Right couple
+                    <select id="dropdown-right">
+                        <option
+                            value="./assets-pairs-week9/Elaine-Hendrix-and-Alan-Bersten-Dancing-with-the-Stars.webp">
+                            Elaine Hendrix &amp; Alan Bersten
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Alix-Earle-and-Valentin-Chmerkovskiy-Dancing-with-the-Stars.webp">
+                            Alix Earle &amp; Val Chmerkovskiy
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Whitney-Leavitt-and-Mark-Ballas-Dancing-with-the-Stars.webp">
+                            Whitney Leavitt &amp; Mark Ballas
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Daniella-Karagach-and-Dylan-Efron-Dancing-with-the-Stars.webp">
+                            Dylan Efron &amp; Daniella Karagach
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Jordan-Childs-and-Ezra-Sosa-Dancing-with-the-Stars.webp">
+                            Jordan Chiles &amp; Ezra Sosa
+                        </option>
+                        <option
+                            value="./assets-pairs-week9/Robert-Irwin-and-Witney-Carson-Dancing-with-the-Stars.webp">
+                            Robert Irwin &amp; Witney Carson
+                        </option>
+                    </select>
+                </label>
+
+                <label>
+                    Headline
+                    <input type="text" id="text" placeholder="e.g. Prince Night Showdown: Jordan vs Robert">
+                </label>
+
+                <label>
+                    Background color
+                    <input type="color" id="color" class="color-input" value="#1818da">
+                </label>
+
+                <div class="poster-buttons">
+                    <button type="button" id="download" class="button">Print Face-Off Poster</button>
+                </div>
+            </div>
+
+            <div class="faceoff-container">
+                <div class="faceoff-side">
+                    <img id="img-left"
+                        src="./assets-pairs-week9/Elaine-Hendrix-and-Alan-Bersten-Dancing-with-the-Stars.webp"
+                        alt="Left couple">
+                    <p class="caption">Left Couple</p>
+                </div>
+                <div class="faceoff-side">
+                    <img id="img-right"
+                        src="./assets-pairs-week9/Alix-Earle-and-Valentin-Chmerkovskiy-Dancing-with-the-Stars.webp"
+                        alt="Right couple">
+                    <p class="caption">Right Couple</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theme summary -->
+        <section class="section">
+            <h2 class="section-title">Theme Summary</h2>
+            <p>
+                Week Ten was Prince Night and the semi-finals. Each remaining couple danced twice to Prince songs:
+                first an unlearned style, then a repeat style so they could show growth since earlier weeks. The show
+                opened with a group routine to “Let’s Go Crazy,” and the troupe performed again to “Musicology.”
+                With only one week until the finale, tiny differences in technique, performance quality, and musicality
+                mattered a lot more, and even high-scoring couples were at risk.
+            </p>
+        </section>
+
+        <!-- Pyramid ranking -->
+        <section class="section">
+            <h2 class="section-title">My Pyramid Ranking</h2>
+            <p class="caption">(Based on my opinion of Prince Night only)</p>
+
+            <div class="pyramid">
+                <div class="pyramid-row row-1">
+                    <img src="./assets-pairs-week9/Jordan-Childs-and-Ezra-Sosa-Dancing-with-the-Stars.webp"
+                        alt="Jordan Chiles and Ezra Sosa — Top of the Pyramid">
+                </div>
+
+                <div class="pyramid-row row-2">
+                    <img src="./assets-pairs-week9/Robert-Irwin-and-Witney-Carson-Dancing-with-the-Stars.webp"
+                        alt="Robert Irwin and Witney Carson — Second row">
+                    <img src="./assets-pairs-week9/Alix-Earle-and-Valentin-Chmerkovskiy-Dancing-with-the-Stars.webp"
+                        alt="Alix Earle and Val Chmerkovskiy — Second row">
+                </div>
+
+                <div class="pyramid-row row-3">
+                    <img src="./assets-pairs-week9/Elaine-Hendrix-and-Alan-Bersten-Dancing-with-the-Stars.webp"
+                        alt="Elaine Hendrix and Alan Bersten — Third row">
+                    <img src="./assets-pairs-week9/Daniella-Karagach-and-Dylan-Efron-Dancing-with-the-Stars.webp"
+                        alt="Dylan Efron and Daniella Karagach — Third row">
+                    <img src="./assets-pairs-week9/Whitney-Leavitt-and-Mark-Ballas-Dancing-with-the-Stars.webp"
+                        alt="Whitney Leavitt and Mark Ballas — Bottom row">
+                </div>
+            </div>
+        </section>
+
+        <!-- Scores -->
+        <section class="section">
+            <h2 class="section-title">Judges' Scores — Week Ten (Prince Night Semi-Finals)</h2>
+            <p class="caption">
+                Each couple performed two routines to Prince songs: one new style and one repeat style.
+            </p>
+
+            <table class="scores">
+                <tr>
+                    <th>Couple</th>
+                    <th>Dances</th>
+                    <th>Songs</th>
+                    <th>Total</th>
+                </tr>
+
+                <tr>
+                    <td>Elaine Hendrix and Alan Bersten</td>
+                    <td>Foxtrot / Paso doble</td>
+                    <td>“I Wanna Be Your Lover” / “When Doves Cry”</td>
+                    <td>27 + 30 = 57</td>
+                </tr>
+
+                <tr>
+                    <td>Alix Earle and Val Chmerkovskiy</td>
+                    <td>Argentine tango / Viennese waltz</td>
+                    <td>“Little Red Corvette” / “Purple Rain”</td>
+                    <td>28 + 30 = 58</td>
+                </tr>
+
+                <tr>
+                    <td>Whitney Leavitt and Mark Ballas</td>
+                    <td>Cha-cha-cha / Viennese waltz</td>
+                    <td>“1999” / “Slow Love”</td>
+                    <td>29 + 29 = 58</td>
+                </tr>
+
+                <tr>
+                    <td>Dylan Efron and Daniella Karagach</td>
+                    <td>Tango / Cha-cha-cha</td>
+                    <td>“I Would Die 4 U” / “Kiss”</td>
+                    <td>27 + 28 = 55</td>
+                </tr>
+
+                <tr>
+                    <td>Jordan Chiles and Ezra Sosa</td>
+                    <td>Jive / Argentine tango</td>
+                    <td>“Raspberry Beret” / “U Got the Look”</td>
+                    <td>27 + 30 = 57</td>
+                </tr>
+
+                <tr>
+                    <td>Robert Irwin and Witney Carson</td>
+                    <td>Jive / Viennese waltz</td>
+                    <td>“Baby I’m a Star” / “WOW”</td>
+                    <td>30 + 29 = 59</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Results -->
+        <section class="section">
+            <h2 class="section-title">Week Ten Results</h2>
+
+            <p><strong>Eliminated:</strong> Whitney Leavitt and Mark Ballas</p>
+
+            <p>
+                <strong>Highest overall total:</strong> Robert and Witney with 59 out of 60 across their two dances.
+            </p>
+
+            <p>
+                Several couples earned perfect 30s on at least one routine (Elaine &amp; Alan, Alix &amp; Val,
+                Jordan &amp; Ezra, and Robert &amp; Witney), so viewer votes mattered even more than usual.
+            </p>
+
+            <p>
+                Prince Night was also a ratings moment: it became the show’s most-watched semifinals episode in years,
+                proving that a strong theme plus nostalgia still hits with the DWTS audience.
+            </p>
+        </section>
+
+        <!-- Gallery (you can swap these to Week 10-specific assets later if you want) -->
+        <section class="section">
+            <h2 class="section-title">Week Ten Gallery</h2>
+            <p class="caption">Click to watch official Prince Night performances.</p>
+
+            <div class="gallery">
+                <a href="https://www.youtube.com/results?search_query=Elaine+Alan+Prince+Night+dwts"
+                    target="_blank" rel="noopener">
+                    <img src="./assets-week9/elainew9.avif" alt="Elaine Hendrix — Prince Night">
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Alix+Val+Prince+Night+dwts"
+                    target="_blank" rel="noopener">
+                    <img src="./assets-week9/alixw9.avif" alt="Alix Earle — Prince Night">
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Whitney+Mark+Prince+Night+dwts"
+                    target="_blank" rel="noopener">
+                    <img src="./assets-week9/whitneyw9.avif" alt="Whitney Leavitt — Prince Night">
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Dylan+Daniella+Prince+Night+dwts"
+                    target="_blank" rel="noopener">
+                    <img src="./assets-week9/dylanw9.avif" alt="Dylan Efron — Prince Night">
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Jordan+Ezra+Prince+Night+dwts"
+                    target="_blank" rel="noopener">
+                    <img src="./assets-week9/jordanw9.avif" alt="Jordan Chiles — Prince Night">
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Robert+Witney+Prince+Night+dwts"
+                    target="_blank" rel="noopener">
+                    <img src="./assets-week9/robertw9.avif" alt="Robert Irwin — Prince Night">
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../main.js"></script>
+</body>
+
+</html>
